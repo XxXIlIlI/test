@@ -1,0 +1,36 @@
+(async()=>{
+
+    const editor = document.querySelector(".ql-editor");
+
+    if(!editor){
+        alert("Proposta não encontrada.");
+        return;
+    }
+
+    const texto = editor.innerText.replace(/\r/g, "");
+
+    const tema =
+        texto.match(/sobre o tema\s+[“"]([^”"]+)[”"]/i)?.[1] ||
+        texto.match(/tema\s+[“"]([^”"]+)[”"]/i)?.[1] ||
+        "Tema não encontrado";
+
+    const coletanea =
+        texto.match(/COLETÂNEA([\s\S]*?)ENUNCIADO/i)?.[1]?.trim() ||
+        "Coletânea não encontrada";
+
+    const dados = {
+        tema,
+        coletanea,
+        url: location.href,
+        data: new Date().toISOString()
+    };
+
+    console.log(dados);
+
+    await navigator.clipboard.writeText(
+        JSON.stringify(dados, null, 2)
+    );
+
+    alert("Tema e coletânea copiados!");
+
+})();
